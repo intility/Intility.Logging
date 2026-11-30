@@ -20,7 +20,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Sentry.AspNetCore" Version="6.12.1" />
+		<PackageReference Include="Sentry.AspNetCore" Version="7.1.0" />
 		<PackageReference Include="Sentry.Serilog" Version="6.12.1" />
 	</ItemGroup>
 
