@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using System;
+using Microsoft.Extensions.Configuration;
+using Sentry;
 using Sentry.Serilog;
 using Serilog;
 
@@ -14,8 +16,6 @@ namespace Intility.Extensions.Logging
         /// <returns></returns>
         public static ILoggerBuilder UseSentry(this ILoggerBuilder builder, string configSection = "Sentry")
         {
-            // both SentryAspNetCoreOptions and SentrySerilogOptions can be bound to
-            // this section because they both inherit from Sentry.SentryOptions
             var configuration = builder.Host.Configuration.GetSection(configSection);
 
             if (string.IsNullOrWhiteSpace(configuration["Dsn"]))
@@ -23,16 +23,26 @@ namespace Intility.Extensions.Logging
                 return builder;
             }
 
-            // configure serilog logger
-            builder.Configuration.WriteTo.Sentry((SentrySerilogOptions options) =>
-            {
-                configuration.Bind(options);
+            // Since Sentry 7 the Serilog sink no longer initializes the SDK,
+            // so initialize it here, bound to the same configuration section.
+            var options = new SentryOptions();
+            configuration.Bind(options);
 
-                if (string.IsNullOrWhiteSpace(options.Environment))
-                {
-                    options.Environment = builder.Host.HostingEnvironment.EnvironmentName;
-                }
-            });
+            if (string.IsNullOrWhiteSpace(options.Environment))
+            {
+                options.Environment = builder.Host.HostingEnvironment.EnvironmentName;
+            }
+
+            // Apply Serilog LogContext properties to Sentry events from the first event.
+            options.UseSerilog();
+
+            var sdk = SentrySdk.Init(options);
+
+            // Close the SDK when the host disposes the Serilog logger.
+            builder.Configuration.WriteTo.Sink(new SentryShutdownSink(sdk));
+
+            // The sink captures log events and breadcrumbs.
+            builder.Configuration.WriteTo.Sentry(sinkOptions => configuration.Bind(sinkOptions));
 
             return builder;
         }
