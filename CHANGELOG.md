@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.1.10](https://github.com/intility/Intility.Logging/compare/v3.1.9...v3.1.10) (2026-11-30)
+
+
+### Bug Fixes
+
+* Bump Microsoft.Extensions.Hosting from 10.0.14 to 11.0.0 ([#212](https://github.com/intility/Intility.Logging/issues/212)) ([c3b83ce](https://github.com/intility/Intility.Logging/commit/c3b83cef536e1182fa772c202cbedec2e8a7e006))
+* Bump Microsoft.Extensions.Hosting.Abstractions and Microsoft.Extensions.Logging.Abstractions ([#213](https://github.com/intility/Intility.Logging/issues/213)) ([a129106](https://github.com/intility/Intility.Logging/commit/a129106b5ac139f2e6b7790688a6449d596bc1cd))
+* Bump the minor-patch-updates group with 10 updates ([#211](https://github.com/intility/Intility.Logging/issues/211)) ([156fa5e](https://github.com/intility/Intility.Logging/commit/156fa5e31083ee765d0aaa4e040660e923ce9c3b))
+
 ## [3.1.9](https://github.com/intility/Intility.Logging/compare/v3.1.8...v3.1.9) (2026-10-30)
 
 
